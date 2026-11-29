@@ -3,41 +3,6 @@
   if (!shortCode) return fail('Missing short code.');
 
   const pageStep = window.CURRENT_PAGE_STEP || 1;
-  
-  const blogContents = {
-    1: {
-      title: "Instagram से पैसा कमाने का सबसे आसान तरीका (बिना 1 Follower के)",
-      author: "Digital Marketing Expert",
-      p1: "आजकल हर कोई कहता है कि Instagram से पैसे कमाने के लिए हजारों followers चाहिए, या फिर आपको अपना कोई Product बेचना पड़ेगा। लेकिन सच्चाई इससे बिल्कुल अलग है।",
-      p2: "मैंने खुद एक ऐसा System खोजा है जिसमें आपको न अपनी फेस दिखानी पड़ती है, न हजारों followers चाहिए, और न ही कोई Affiliate Marketing करनी पड़ती है।",
-      p3: "इस System में आप सिर्फ Instagram की Traffic का इस्तेमाल करके पैसे कमाते हैं। ये कैसे मुमकिन है? आगे के pages में मैंने इसका पूरा तरीका step-by-step explain किया है।",
-      p4: "अगर आप भी बिना कोई Investment किये Instagram से Online Earning शुरू करना चाहते हैं, तो नीचे दिए गए बटन पर क्लिक करें।"
-    },
-    2: {
-      title: "बिना Followers, Instagram से Traffic कैसे लाएं?",
-      author: "Digital Marketing Expert",
-      p1: "जब आपके पास 0 followers होते हैं, तो लोग सोचते हैं कि अब कुछ नहीं हो सकता। लेकिन Instagram का Algorithm आपके followers को नहीं, बल्कि आपके Content को देखता है।",
-      p2: "Explore Page और Reels आपका सबसे बड़ा दोस्त हैं। आपको बस कुछ Viral Topics चुनने हैं और उन पर छोटी-छोटी Reels बनानी हैं।",
-      p3: "एक बार जब आपकी Reel Viral हो जाती है, तो आपके पास 10k followers की जरूरत नहीं होती। सिर्फ 1 Viral Reel से आपको हजारों की संख्या में Visitors मिल जाते हैं।",
-      p4: "अब सवाल ये आता है कि इन Visitors से पैसे कैसे कमाएं, जब आपको कोई Product नहीं बेचना है? इसका जवाब जानने के लिए आगे बढ़ें।"
-    },
-    3: {
-      title: "बिना Product और Affiliate Marketing के Monetization कैसे करें?",
-      author: "Digital Marketing Expert",
-      p1: "यही वो जगह है जहाँ 99% लोग fail हो जाते हैं। उनके पास Traffic होता है, लेकिन उन्हें पता नहीं होता कि उस ट्रैफिक को पैसों में कैसे बदला जाए।",
-      p2: "जब आपके पास Traffic आ जाता है, तो आपको किसी Product की जरूरत नहीं होती। आप सीधे Instagram के बाहर अपनी एक Free Landing Page बनाते हैं।",
-      p3: "आप चाहें तो Instagram Pages/Brands को shoutouts बेच सकते हैं, या फिर आप Client Acquisition कर सकते हैं। मैंने अपने Course में ये exact method डाला है।",
-      p4: "ये कोई सपना नहीं है, बल्कि एक step-by-step blueprint है जिसे मैंने खुद टेस्ट किया है।"
-    },
-    4: {
-      title: "The Ultimate Blueprint: Instagram Traffic Course",
-      author: "Digital Marketing Expert",
-      p1: "अगर आपने अभी तक जो पढ़ा है, वो आपको एक direction दे रहा है। लेकिन असली खेल है 'Execution' में। आपको exact script, exact tools और exact process चाहिए।",
-      p2: "मैंने अपने सारे experiments और successful methods को मिलाकर एक Exclusive Course तैयार किया है: 'Instagram Traffic Mastery'।",
-      p3: "इस Course में आप सीखेंगे: 1. बिना Face दिखाए Viral Content बनाना। 2. 0 followers से Traffic खींचना। 3. बिना Product बेचे पैसे कमाने का exact framework।",
-      p4: "ये Course शुरू करने के लिए आपको एक Mobile और Internet के अलावा किसी चीज की जरूरत नहीं है।"
-    }
-  };
 
   let journeyId = sessionStorage.getItem('journeyId');
   let token = sessionStorage.getItem('token');
@@ -77,7 +42,7 @@
     }
   }
 
-  await renderPage(currentStep);
+  await renderAd(currentStep);
   showPage();
 
   function setHTMLWithScripts(target, html) {
@@ -91,22 +56,27 @@
     });
   }
 
-  async function renderPage(pageNum) {
+  async function renderAd(pageNum) {
     const adContainer = document.getElementById('adContainer');
-    adContainer.innerHTML = 'Loading...';
+    adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400 text-sm animate-pulse">Loading Ad...</div>';
     
     try {
       const res = await fetch(`/api/public/ad-placements/${pageNum}`);
-      if (!res.ok) return;
+      
+      if (!res.ok) {
+         adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 border border-gray-300 text-gray-500 text-sm">Ad Space (Click Here)</div>';
+         return;
+      }
+      
       const { html, enabled } = await res.json();
       
       if (enabled && html) {
         setHTMLWithScripts(adContainer, html);
       } else {
-        adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center text-gray-400 text-sm">Ad Space</div>';
+        adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 border border-gray-300 text-gray-500 text-sm">Ad Space (Click Here)</div>';
       }
     } catch {
-      adContainer.innerHTML = '';
+      adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 border border-gray-300 text-gray-500 text-sm">Ad Space (Click Here)</div>';
     }
   }
 
@@ -114,22 +84,13 @@
     document.getElementById('statusCard').classList.add('hidden');
     document.getElementById('stepView').classList.remove('hidden');
     
-    const content = blogContents[currentStep] || blogContents[1];
-    document.getElementById('blogTitle').textContent = content.title;
-    document.getElementById('blogAuthor').textContent = "By " + content.author;
-    document.getElementById('blogDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-    document.getElementById('blogPara1').textContent = content.p1;
-    document.getElementById('blogPara2').textContent = content.p2;
-    document.getElementById('blogPara3').textContent = content.p3;
-    document.getElementById('blogPara4').textContent = content.p4;
+    // Content ab HTML me hardcoded hai, isliye yahan koi text injection nahi hai.
 
     if (pageStep === 1) {
         setupLockedPage();
     } else {
-        // 🔥 SAFETY FIX: Agar mid button nahi hai (jaise page 2 me), toh error mat do
         const midBtnContainer = document.getElementById('midBtnContainer');
         if (midBtnContainer) midBtnContainer.classList.add('hidden');
-        
         startTimer();
     }
     
@@ -177,7 +138,6 @@
   }
 
   function startTimer() {
-    // 🔥 SAFETY FIX: Yahan bhi check laga diya
     const midBtnContainer = document.getElementById('midBtnContainer');
     if (midBtnContainer) midBtnContainer.classList.add('hidden'); 
     
