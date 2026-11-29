@@ -64,7 +64,7 @@
       const res = await fetch(`/api/public/ad-placements/${pageNum}`);
       
       if (!res.ok) {
-         adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 border border-gray-300 text-gray-500 text-sm">Ad Space (Click Here)</div>';
+         adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 border border-gray-300 text-gray-500 text-sm pointer-events-none">Ad Space (Click Here)</div>';
          return;
       }
       
@@ -73,18 +73,16 @@
       if (enabled && html) {
         setHTMLWithScripts(adContainer, html);
       } else {
-        adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 border border-gray-300 text-gray-500 text-sm">Ad Space (Click Here)</div>';
+        adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 border border-gray-300 text-gray-500 text-sm pointer-events-none">Ad Space (Click Here)</div>';
       }
     } catch {
-      adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 border border-gray-300 text-gray-500 text-sm">Ad Space (Click Here)</div>';
+      adContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center bg-gray-100 border border-gray-300 text-gray-500 text-sm pointer-events-none">Ad Space (Click Here)</div>';
     }
   }
 
   function showPage() {
     document.getElementById('statusCard').classList.add('hidden');
     document.getElementById('stepView').classList.remove('hidden');
-    
-    // Content ab HTML me hardcoded hai, isliye yahan koi text injection nahi hai.
 
     if (pageStep === 1) {
         setupLockedPage();
@@ -110,8 +108,10 @@
     midBtn.disabled = true;
     midBtn.innerHTML = '🔒 Click to Continue';
     midBtn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-400 text-white font-bold text-lg px-12 py-3 rounded-lg cursor-not-allowed transition-all";
-    midMsg.textContent = "Click on the Banner to unlock Continue Button / Continue Button बटन अनलॉक करने के लिए बैनर पर क्लिक करें <BR> 👇👇👇";
-    midMsg.className = "text-sm text-GREEN-600 font-bold mb-2";
+    
+    // 🔥 FIX YAHAN HAI: textContent ki jagah innerHTML use kiya aur color ko text-green-600 kiya
+    midMsg.innerHTML = "Click on the Banner to unlock Continue Button / Continue Button बटन अनलॉक करने के लिए बैनर पर क्लिक करें <br> 👇👇👇";
+    midMsg.className = "text-sm text-green-600 font-bold mb-2";
     
     timerLoader.classList.add('hidden');
     timerMessage.textContent = "";
@@ -128,7 +128,8 @@
         midBtn.disabled = false;
         midBtn.innerHTML = '🔓 Click to Continue';
         midBtn.className = "pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg px-12 py-3 rounded-lg shadow-md transition-all";
-        midMsg.textContent = "Button Unlocked! Click it to start the timer.";
+        
+        midMsg.innerHTML = "Button Unlocked! Click it to start the timer.";
         midMsg.className = "text-sm text-green-600 font-bold mb-2";
     };
 
