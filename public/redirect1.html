@@ -22,7 +22,9 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         My Blog
       </div>
-      <nav class="text-sm font-medium text-gray-500">Home / Article</nav>
+      <nav class="text-sm font-medium text-gray-500">
+        Home / Article
+      </nav>
     </div>
   </header>
 
@@ -34,6 +36,8 @@
 
   <!-- Main Content -->
   <main id="stepView" class="hidden max-w-3xl mx-auto mt-10 px-4 mb-16">
+    
+    <!-- Article Header -->
     <div class="mb-6">
       <span class="text-blue-600 font-semibold text-xs uppercase tracking-wider">Digital Marketing</span>
       <h1 id="blogTitle" class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mt-2 mb-4"></h1>
@@ -45,18 +49,31 @@
       </div>
     </div>
 
-    <div class="mb-2 flex justify-center w-full">
-        <div id="adContainer" class="w-full max-w-[320px] aspect-square flex items-center justify-center bg-gray-50 border border-gray-200 overflow-hidden"></div>
+    <!-- SQUARE AD SPACE (Title ke theek niche) -->
+    <div class="mb-4 flex justify-center w-full">
+        <div id="adContainer" class="w-full max-w-[320px] aspect-square flex items-center justify-center bg-gray-50 border border-gray-200 overflow-hidden">
+            <!-- Ad loads here -->
+        </div>
     </div>
 
+    <!-- 🔥 NAYA BUTTON: Banner ke theek niche wala button -->
+    <div id="midBtnContainer" class="text-center mb-6">
+        <p id="midMsg" class="text-sm text-blue-600 font-bold mb-2">👇 Click on the Banner above to unlock 👇</p>
+        <button id="midBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-400 text-white font-bold text-lg px-12 py-3 rounded-lg cursor-not-allowed transition-all">
+            🔒 Locked
+        </button>
+    </div>
+
+    <!-- TIMER TEXT -->
     <div class="text-center mb-8 h-12">
-        <div id="timerLoader" class="flex items-center justify-center gap-2 text-gray-900 font-semibold text-lg">
+        <div id="timerLoader" class="hidden flex items-center justify-center gap-2 text-gray-900 font-semibold text-lg">
             <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
             Wait <span id="countdown">20</span>s
         </div>
-        <p id="timerMessage" class="text-sm text-gray-500 font-normal mt-1">Please wait for the timer to finish.</p>
+        <p id="timerMessage" class="text-sm text-gray-500 font-normal mt-1"></p>
     </div>
 
+    <!-- Article Content -->
     <div class="text-gray-700 text-base sm:text-lg leading-relaxed space-y-5 mb-10">
       <p id="blogPara1"></p>
       <p id="blogPara2"></p>
@@ -64,13 +81,16 @@
       <p id="blogPara4"></p>
     </div>
 
+    <!-- 🔥 SABSE NICHE WALA CONTINUE BUTTON (Initially Hidden) -->
     <div id="continueBtnContainer" class="hidden text-center mt-10 border-t border-gray-200 pt-8">
       <button id="continueBtn" class="pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-lg px-12 py-3 rounded-lg shadow-md transition-all">
         Continue to Next Page ➔
       </button>
     </div>
+
   </main>
 
+  <!-- Page Number -->
   <script>window.CURRENT_PAGE_STEP = 1;</script>
   <script src="/js/redirect.js"></script>
 </body>
