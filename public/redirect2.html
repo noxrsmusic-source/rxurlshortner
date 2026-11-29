@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog Article</title>
+  <title>Instagram Traffic Kaise Laayein</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -15,7 +15,6 @@
 </head>
 <body class="text-gray-800 antialiased pb-20">
 
-  <!-- Simple Header -->
   <header class="border-b border-gray-200 bg-white sticky top-0 z-50">
     <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
       <div class="flex items-center gap-2 font-bold text-xl text-gray-900">
@@ -26,42 +25,44 @@
     </div>
   </header>
 
-  <!-- Loading State -->
   <div id="statusCard" class="max-w-3xl mx-auto mt-20 p-8 text-center">
     <svg class="spin inline-block mb-4" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
     <h2 class="text-lg font-medium text-gray-600">Loading article...</h2>
   </div>
 
-  <!-- Main Content -->
   <main id="stepView" class="hidden max-w-3xl mx-auto mt-10 px-4 mb-16">
     <div class="mb-6">
       <span class="text-blue-600 font-semibold text-xs uppercase tracking-wider">Digital Marketing</span>
-      <h1 id="blogTitle" class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mt-2 mb-4"></h1>
+      <!-- PAGE 2 KA TITLE -->
+      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mt-2 mb-4">बिना Followers, Instagram से Traffic कैसे लाएं?</h1>
       <div class="flex items-center gap-3 text-sm text-gray-500">
         <div>
-          <span id="blogAuthor" class="font-medium text-gray-900 block"></span>
-          <span id="blogDate" class="text-xs"></span>
+          <span class="font-medium text-gray-900 block">By Digital Marketing Expert</span>
+          <span class="text-xs" id="blogDate"></span>
         </div>
       </div>
     </div>
 
-    <div class="mb-2 flex justify-center w-full">
-        <div id="adContainer" class="w-full max-w-[320px] aspect-square flex items-center justify-center bg-gray-50 border border-gray-200 overflow-hidden"></div>
-    </div>
+    <!-- Yahan Page 2 par Mid Button NAHI hai, isliye maine ise hata diya hai -->
 
     <div class="text-center mb-8 h-12">
-        <div id="timerLoader" class="flex items-center justify-center gap-2 text-gray-900 font-semibold text-lg">
+        <div id="timerLoader" class="hidden flex items-center justify-center gap-2 text-gray-900 font-semibold text-lg">
             <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
             Wait <span id="countdown">20</span>s
         </div>
-        <p id="timerMessage" class="text-sm text-gray-500 font-normal mt-1">Please wait for the timer to finish.</p>
+        <p id="timerMessage" class="text-sm text-gray-500 font-normal mt-1"></p>
     </div>
 
+    <!-- 🔥PAGE 2 KE PARAGRAPHS -->
     <div class="text-gray-700 text-base sm:text-lg leading-relaxed space-y-5 mb-10">
-      <p id="blogPara1"></p>
-      <p id="blogPara2"></p>
-      <p id="blogPara3"></p>
-      <p id="blogPara4"></p>
+      <p>जब आपके पास 0 followers होते हैं, तो लोग सोचते हैं कि अब कुछ नहीं हो सकता। लेकिन Instagram का Algorithm आपके followers को नहीं, बल्कि आपके Content को देखता है।</p>
+      <p>Explore Page और Reels आपका सबसे बड़ा दोस्त हैं। आपको बस कुछ Viral Topics चुनने हैं और उन पर छोटी-छोटी Reels बनानी हैं।</p>
+
+    <div class="mb-2 flex justify-center w-full">
+        <div id="adContainer" class="w-full max-w-[320px] aspect-square flex items-center justify-center bg-gray-50 border border-gray-200 overflow-hidden"></div>
+    </div>
+      <p>एक बार जब आपकी Reel Viral हो जाती है, तो आपके पास 10k followers की जरूरत नहीं होती। सिर्फ 1 Viral Reel से आपको हजारों की संख्या में Visitors मिल जाते हैं।</p>
+      <p>अब सवाल ये आता है कि इन Visitors से पैसे कैसे कमाएं, जब आपको कोई Product नहीं बेचना है? इसका जवाब जानने के लिए आगे बढ़ें।</p>
     </div>
 
     <div id="continueBtnContainer" class="hidden text-center mt-10 border-t border-gray-200 pt-8">
@@ -72,6 +73,9 @@
   </main>
 
   <script>window.CURRENT_PAGE_STEP = 2;</script>
+  <script>
+    document.getElementById('blogDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  </script>
   <script src="/js/redirect.js"></script>
 </body>
 </html>
