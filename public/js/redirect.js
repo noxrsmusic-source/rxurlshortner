@@ -110,7 +110,7 @@
     midBtn.disabled = true;
     midBtn.innerHTML = '🔒 Click to Continue';
     midBtn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-400 text-white font-bold text-lg px-12 py-3 rounded-lg cursor-not-allowed transition-all";
-    midMsg.textContent = "👇 Click on the Banner above to unlock 👇";
+    midMsg.textContent = "👇 Click on the Banner to unlock 👇";
     midMsg.className = "text-sm text-blue-600 font-bold mb-2";
     
     timerLoader.classList.add('hidden');
