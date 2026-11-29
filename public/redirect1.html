@@ -34,54 +34,132 @@
 
   <!-- Main Content -->
   <main id="stepView" class="hidden max-w-3xl mx-auto mt-10 px-4 mb-16">
-    <div class="mb-6">
-      <span class="text-blue-600 font-semibold text-xs uppercase tracking-wider">Digital Marketing</span>
-      <!-- HARDCODED TITLE -->
-      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mt-2 mb-4">Instagram से पैसा कमाने का सबसे आसान तरीका (बिना 1 Follower के)</h1>
-      <div class="flex items-center gap-3 text-sm text-gray-500">
-        <div>
-          <span class="font-medium text-gray-900 block">By Digital Marketing Expert</span>
-          <span class="text-xs" id="blogDate"></span>
+    
+    <!-- 1. Article Header -->
+    <div class="mb-6 text-center sm:text-left">
+      <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Digital Marketing</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight mt-3 mb-4">Instagram से पैसा कमाने का सबसे आसान तरीका (बिना 1 Follower के)</h1>
+      <div class="flex items-center justify-center sm:justify-start gap-3 text-sm text-gray-500">
+        <div class="flex items-center gap-2">
+          <img src="https://ui-avatars.com/api/?name=DM&background=0D8ABC&color=fff" class="w-8 h-8 rounded-full" alt="Author">
+          <div>
+            <span class="font-semibold text-gray-900 block">Digital Marketing Expert</span>
+            <span class="text-xs" id="blogDate"></span>
+          </div>
         </div>
       </div>
     </div>
 
-
-    <!-- HARDCODED PARAGRAPHS -->
-    <div class="text-gray-700 text-base sm:text-lg leading-relaxed space-y-5 mb-10">
-      <p>आजकल हर कोई कहता है कि Instagram से पैसे कमाने के लिए हजारों followers चाहिए, या फिर आपको अपना कोई Product बेचना पड़ेगा। लेकिन सच्चाई इससे बिल्कुल अलग है।</p>
-      <p>मैंने खुद एक ऐसा System खोजा है जिसमें आपको न अपनी फेस दिखानी पड़ती है, न हजारों followers चाहिए, और न ही कोई Affiliate Marketing करनी पड़ती है।</p>
-
-           <div id="midBtnContainer" class="text-center mb-6 mt-4">
-        <p id="midMsg" class="text-sm text-green-600 font-bold mb-2"></p>
-    </div>
-    
-    <div class="mb-2 flex justify-center w-full">
-        <div id="adContainer" class="w-full max-w-[320px] aspect-square flex items-center justify-center bg-gray-50 border border-gray-200 overflow-hidden"></div>
+    <!-- 2. First Paragraph (Intro) -->
+    <div class="text-gray-700 text-base sm:text-lg leading-relaxed mb-8">
+      <p>आज के समय में Instagram सिर्फ फोटो और वीडियो शेयर करने का प्लेटफॉर्म नहीं रह गया है। लाखों लोग इसका इस्तेमाल मनोरंजन के साथ-साथ अपने बिजनेस और ऑनलाइन कमाई के लिए भी कर रहे हैं। जब भी Instagram से पैसे कमाने की बात आती है, तो ज्यादातर लोगों के मन में एक ही सवाल आता है – क्या बिना हजारों Followers के कमाई की जा सकती है?</p>
     </div>
 
-    <!-- Mid Button (Only for Page 1) -->
-    <div id="midBtnContainer" class="text-center mb-6 mt-4">
+    <!-- 3. AD + UNLOCK SECTION (Logic remains intact here) -->
+    <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 sm:p-8 mb-10 text-center shadow-sm">
+        <p id="midMsg" class="text-sm text-green-600 font-bold mb-4"></p>
         
-        <button id="midBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-400 text-white font-bold text-lg px-12 py-3 rounded-lg cursor-not-allowed transition-all"></button>
-    </div>
-
-    <div class="text-center mb-8 h-12">
-        <div id="timerLoader" class="hidden flex items-center justify-center gap-2 text-gray-900 font-semibold text-lg">
-            <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-            Wait <span id="countdown">20</span>s
+        <div class="mb-4 flex justify-center w-full">
+            <div id="adContainer" class="w-full max-w-[320px] aspect-square flex items-center justify-center bg-white border border-gray-300 overflow-hidden shadow-inner"></div>
         </div>
-        <p id="timerMessage" class="text-sm text-gray-500 font-normal mt-1"></p>
-    </div>
-      <p>इस System में आप सिर्फ Instagram की Traffic का इस्तेमाल करके पैसे कमाते हैं। ये कैसे मुमकिन है? आगे के pages में मैंने इसका पूरा तरीका step-by-step explain किया है।</p>
-      <p>अगर आप भी बिना कोई Investment किये Instagram से Online Earning शुरू करना चाहते हैं, तो नीचे दिए गए बटन पर क्लिक करें।</p>
+
+        <div id="midBtnContainer" class="text-center mb-4 mt-2">
+            <button id="midBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-400 text-white font-bold text-lg px-12 py-3 rounded-lg cursor-not-allowed transition-all"></button>
+        </div>
+
+        <div class="text-center mb-2 h-12">
+            <div id="timerLoader" class="hidden flex items-center justify-center gap-2 text-gray-900 font-bold text-lg">
+                <svg class="spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                Wait <span id="countdown">20</span>s
+            </div>
+            <p id="timerMessage" class="text-sm text-gray-500 font-medium mt-1"></p>
+        </div>
     </div>
 
-    <div id="continueBtnContainer" class="hidden text-center mt-10 border-t border-gray-200 pt-8">
-      <button id="continueBtn" class="pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-lg px-12 py-3 rounded-lg shadow-md transition-all">
+    <!-- 4. Remaining Article Content -->
+    <div class="text-gray-700 text-base sm:text-lg leading-relaxed space-y-8">
+      
+      <!-- Section 1 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">1. क्या सच में बिना Followers के पैसे कमाए जा सकते हैं?</h2>
+        <p class="mb-3">इसका जवाब है – हां, लेकिन इसके पीछे एक सही रणनीति और काम करने का तरीका होना चाहिए। Instagram पर हर दिन लाखों लोग अलग-अलग प्रकार का कंटेंट देखते हैं। कोई मनोरंजन के लिए Reels देखता है, तो कोई जानकारी प्राप्त करने के लिए।</p>
+        <p>इसका मतलब है कि Instagram पर सिर्फ आपके Followers ही नहीं, बल्कि आपकी पोस्ट और Reels देखने वाले दूसरे लोग भी महत्वपूर्ण हैं। अगर आपका कंटेंट सही लोगों तक पहुंचता है, तो कमाई के अवसर बन सकते हैं।</p>
+      </div>
+
+      <!-- EXTRA AD PLACEMENT 1 (Middle) -->
+      <div class="my-8 flex justify-center w-full">
+          <div class="w-full h-24 bg-gray-100 border border-gray-300 flex items-center justify-center text-gray-400 text-sm">Extra Ad Space 1 (Paste your ad code here)</div>
+      </div>
+
+      <!-- Section 2 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">2. इस तरीके में आपको क्या-क्या करने की जरूरत होगी?</h2>
+        <p class="mb-3">इस मॉडल को समझने के लिए आपको कुछ सामान्य चीजों की जरूरत होगी:</p>
+        <ul class="list-disc pl-6 space-y-2 mb-4">
+          <li>एक Instagram अकाउंट।</li>
+          <li>एक ऐसा टॉपिक जिसमें लोगों की रुचि हो।</li>
+          <li>आकर्षक Reels या पोस्ट बनाने की क्षमता।</li>
+          <li>एक वेबसाइट या प्लेटफॉर्म जहां आप ट्रैफिक भेज सकें।</li>
+        </ul>
+        <p>सबसे अच्छी बात यह है कि शुरुआत में आपको महंगे कैमरे, स्टूडियो या किसी बड़े सेटअप की आवश्यकता नहीं है। आप अपने मोबाइल फोन से भी कंटेंट तैयार कर सकते हैं।</p>
+      </div>
+
+      <!-- Section 3 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">3. Instagram Traffic का इस्तेमाल कैसे किया जाता है?</h2>
+        <p class="mb-3">इस पूरे सिस्टम का सबसे महत्वपूर्ण हिस्सा है – Traffic। जब कोई व्यक्ति आपकी Reel देखता है और उसे आपका कंटेंट पसंद आता है, तो वह आपकी प्रोफाइल पर जा सकता है। वहां मौजूद Bio Link के माध्यम से वह आपकी वेबसाइट तक पहुंच सकता है।</p>
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 my-4 font-semibold text-blue-800 text-sm">
+          Instagram Reel → Interested Audience → Profile Visit → Website Visit → Monetization
+        </div>
+        <p>इसमें कमाई का तरीका आपकी वेबसाइट और उस पर इस्तेमाल किए जाने वाले Monetization Model पर निर्भर करता है। उदाहरण के लिए, वेबसाइट पर उपयोगी कंटेंट के साथ विज्ञापन दिखाए जा सकते हैं।</p>
+      </div>
+
+      <!-- Section 4 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">4. क्या इसके लिए चेहरा दिखाना जरूरी है?</h2>
+        <p class="mb-3">नहीं! अगर आप कैमरे के सामने आने में सहज महसूस नहीं करते, तो भी आप Instagram पर कंटेंट बना सकते हैं। आजकल Faceless Content काफी लोकप्रिय है:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Interesting Facts और Knowledge Reels</li>
+          <li>Technology Tips और AI Tools की जानकारी</li>
+          <li>Motivational Videos और Useful Mobile Applications</li>
+        </ul>
+      </div>
+
+      <!-- EXTRA AD PLACEMENT 2 (Middle) -->
+      <div class="my-8 flex justify-center w-full">
+          <div class="w-full h-24 bg-gray-100 border border-gray-300 flex items-center justify-center text-gray-400 text-sm">Extra Ad Space 2 (Paste your ad code here)</div>
+      </div>
+
+      <!-- Section 5 & 6 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">5. क्या शुरुआत करने के लिए Investment चाहिए?</h2>
+        <p class="mb-4">Instagram अकाउंट बनाना मुफ्त है। कंटेंट बनाने के लिए शुरुआत में आपका स्मार्टफोन ही काफी हो सकता है। कई Free Editing Tools और AI Tools भी उपलब्ध हैं। शुरुआत में बिना किसी Paid Advertisement के Organic Traffic प्राप्त करने की कोशिश करें।</p>
+        
+        <h2 class="text-2xl font-bold text-gray-900 mb-3 mt-8">6. नए लोगों को किन गलतियों से बचना चाहिए?</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Fake Followers खरीदना:</strong> इससे आपकी Reach और Engagement पर नकारात्मक प्रभाव पड़ता है।</li>
+          <li><strong>बिना Strategy के पोस्ट करना:</strong> केवल Reels अपलोड करना काफी नहीं है।</li>
+          <li><strong>गलत जानकारी देना:</strong> Guaranteed Income जैसे झूठे दावे न करें।</li>
+          <li><strong>जल्दी हार मान लेना:</strong> Organic Growth में समय लग सकता है।</li>
+        </ul>
+      </div>
+
+      <!-- Section 7 -->
+      <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 mt-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">7. अब आगे क्या करना है?</h2>
+        <p class="mb-4">अगर आप भी Instagram की Traffic का इस्तेमाल करके ऑनलाइन कमाई के इस तरीके को समझना चाहते हैं, तो अब अगला कदम उठाने का समय है। मैंने इस पूरे सिस्टम को आसान तरीके से समझाने के लिए एक Step-by-Step Guide तैयार की है।</p>
+        <p class="font-semibold text-center text-blue-700 mt-6">आज ही शुरुआत करें और अपनी Online Earning Journey की ओर पहला कदम बढ़ाएं!</p>
+      </div>
+
+    </div>
+
+    <!-- 5. Final Continue Button (Shows after Timer) -->
+    <div id="continueBtnContainer" class="hidden text-center mt-12 border-t border-gray-200 pt-8">
+      <button id="continueBtn" class="pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-xl px-16 py-4 rounded-xl shadow-lg transition-all">
         Continue to Next Page ➔
       </button>
     </div>
+
   </main>
 
   <script>window.CURRENT_PAGE_STEP = 1;</script>
