@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instagram Traffic Kaise Laayein</title>
+  <title>Monetization Kaise Karein</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -15,6 +15,7 @@
 </head>
 <body class="text-gray-800 antialiased pb-20">
 
+  <!-- Simple Header -->
   <header class="border-b border-gray-200 bg-white sticky top-0 z-50">
     <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
       <div class="flex items-center gap-2 font-bold text-xl text-gray-900">
@@ -25,53 +26,140 @@
     </div>
   </header>
 
+  <!-- Loading State -->
   <div id="statusCard" class="max-w-3xl mx-auto mt-20 p-8 text-center">
     <svg class="spin inline-block mb-4" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
     <h2 class="text-lg font-medium text-gray-600">Loading article...</h2>
   </div>
 
+  <!-- Main Content -->
   <main id="stepView" class="hidden max-w-3xl mx-auto mt-10 px-4 mb-16">
-    <div class="mb-6">
-      <span class="text-blue-600 font-semibold text-xs uppercase tracking-wider">Digital Marketing</span>
-      <!-- PAGE 2 KA TITLE -->
-      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mt-2 mb-4">बिना Followers, Instagram से Traffic कैसे लाएं?</h1>
-      <div class="flex items-center gap-3 text-sm text-gray-500">
-        <div>
-          <span class="font-medium text-gray-900 block">By Digital Marketing Expert</span>
-          <span class="text-xs" id="blogDate"></span>
+    
+    <!-- 1. Article Header -->
+    <div class="mb-6 text-center sm:text-left">
+      <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Digital Marketing</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight mt-3 mb-4">बिना Product और Affiliate Marketing के Monetization कैसे करें?</h1>
+      <div class="flex items-center justify-center sm:justify-start gap-3 text-sm text-gray-500">
+        <div class="flex items-center gap-2">
+          <img src="https://ui-avatars.com/api/?name=DM&background=0D8ABC&color=fff" class="w-8 h-8 rounded-full" alt="Author">
+          <div>
+            <span class="font-semibold text-gray-900 block">Digital Marketing Expert</span>
+            <span class="text-xs" id="blogDate"></span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Yahan Page 2 par Mid Button NAHI hai, isliye maine ise hata diya hai -->
-
-    <!-- PAGE 2 KE PARAGRAPHS -->
-    <div class="text-gray-700 text-base sm:text-lg leading-relaxed space-y-5 mb-10">
-      <p>जब आपके पास 0 followers होते हैं, तो लोग सोचते हैं कि अब कुछ नहीं हो सकता। लेकिन Instagram का Algorithm आपके followers को नहीं, बल्कि आपके Content को देखता है।</p>
-          <div class="mb-2 flex justify-center w-full">
-        <div id="adContainer" class="w-full max-w-[320px] aspect-square flex items-center justify-center bg-gray-50 border border-gray-200 overflow-hidden"></div>
+    <!-- 2. First Paragraph (Intro) -->
+    <div class="text-gray-700 text-base sm:text-lg leading-relaxed mb-8">
+      <p class="mb-4">अब तक आपने समझ लिया कि Instagram पर बिना हजारों Followers के भी Organic Traffic प्राप्त करने के अवसर मौजूद हैं। आपने यह भी जाना कि Reels, Explore Page और Faceless Content की मदद से नए लोगों तक कैसे पहुंचा जा सकता है।</p>
+      <p>लेकिन अब सबसे बड़ा सवाल सामने आता है – जब आपके पास Visitors आने लगते हैं, तो उनसे पैसे कैसे कमाए जाएं? यही वह जगह है जहां बहुत से Beginners गलती कर देते हैं। वे Instagram पर कंटेंट बनाते हैं, Views प्राप्त करते हैं और अपनी वेबसाइट पर Traffic भी भेजते हैं, लेकिन उन्हें समझ नहीं आता कि इस Traffic को कमाई के अवसरों में कैसे बदला जाए।</p>
     </div>
-          <div class="text-center mb-8 h-12">
-        <div id="timerLoader" class="hidden flex items-center justify-center gap-2 text-gray-900 font-semibold text-lg">
-            <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-            Wait <span id="countdown">20</span>s
+
+    <!-- 3. AD + TIMER SECTION (Page 3 logic - No Mid Button) -->
+    <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 sm:p-8 mb-10 text-center shadow-sm">
+        <div class="mb-4 flex justify-center w-full">
+            <div id="adContainer" class="w-full max-w-[320px] aspect-square flex items-center justify-center bg-white border border-gray-300 overflow-hidden shadow-inner"></div>
         </div>
-        <p id="timerMessage" class="text-sm text-gray-500 font-normal mt-1"></p>
-    </div>
-      <p>Explore Page और Reels आपका सबसे बड़ा दोस्त हैं। आपको बस कुछ Viral Topics चुनने हैं और उन पर छोटी-छोटी Reels बनानी हैं।</p>
-      <p>एक बार जब आपकी Reel Viral हो जाती है, तो आपके पास 10k followers की जरूरत नहीं होती। सिर्फ 1 Viral Reel से आपको हजारों की संख्या में Visitors मिल जाते हैं।</p>
-      <p>अब सवाल ये आता है कि इन Visitors से पैसे कैसे कमाएं, जब आपको कोई Product नहीं बेचना है? इसका जवाब जानने के लिए आगे बढ़ें।</p>
+
+        <div class="text-center mb-2 h-12">
+            <div id="timerLoader" class="hidden flex items-center justify-center gap-2 text-gray-900 font-bold text-lg">
+                <svg class="spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                Wait <span id="countdown">20</span>s
+            </div>
+            <p id="timerMessage" class="text-sm text-gray-500 font-medium mt-1"></p>
+        </div>
     </div>
 
-    <div id="continueBtnContainer" class="hidden text-center mt-10 border-t border-gray-200 pt-8">
-      <button id="continueBtn" class="pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-lg px-12 py-3 rounded-lg shadow-md transition-all">
+    <!-- 4. Remaining Article Content -->
+    <div class="text-gray-700 text-base sm:text-lg leading-relaxed space-y-8">
+      
+      <!-- Section 1 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">1. क्या बिना Product बेचे ऑनलाइन कमाई संभव है?</h2>
+        <p class="mb-3">जी हां! इंटरनेट पर कमाई करने के लिए आपको हमेशा कोई Physical या Digital Product बेचने की आवश्यकता नहीं होती। उदाहरण के लिए, बहुत सी Websites अपने कंटेंट पर Advertisement दिखाकर Revenue Generate करती हैं।</p>
+        <p>जब कोई Visitor आपकी Website पर आता है, तो उसे आपकी वेबसाइट पर मौजूद कंटेंट के साथ विज्ञापन भी दिखाई दे सकते हैं। Ad Network की नीतियों और विज्ञापन प्रदर्शन के अनुसार Website Owner को Revenue मिल सकता है।</p>
+      </div>
+
+      <!-- Section 2 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">2. Website Advertising – Traffic से कमाई का तरीका</h2>
+        <p class="mb-3">यह उन लोगों के लिए एक विकल्प है जो अपना Product या Affiliate Marketing नहीं करना चाहते। आप अपनी एक Website या Blog बना सकते हैं और उस पर उपयोगी तथा Original Content प्रकाशित कर सकते हैं। इसके बाद आप किसी उपयुक्त Advertising Network की Monetization Policies के अनुसार आवेदन कर सकते हैं। उदाहरण के लिए:</p>
+        <ul class="list-disc pl-6 space-y-2 mb-4">
+          <li>Google AdSense</li>
+          <li>Adsterra</li>
+          <li>Monetag</li>
+        </ul>
+        <p>आपकी कमाई कई बातों पर निर्भर करती है: वास्तविक Visitors, Visitors का देश, विज्ञापन का प्रकार और प्रदर्शन। ध्यान रखें कि सिर्फ Website पर Traffic आने से कमाई निश्चित नहीं होती।</p>
+      </div>
+
+      <!-- EXTRA AD PLACEMENT 1 -->
+      <div class="my-8 flex justify-center w-full">
+          <div class="w-full h-24 bg-gray-100 border border-gray-300 flex items-center justify-center text-gray-400 text-sm">Extra Ad Space 1 (Paste your ad code here)</div>
+      </div>
+
+      <!-- Section 3 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">3. Instagram Shoutouts से कमाई कैसे करें?</h2>
+        <p class="mb-3">यह एक दूसरा तरीका है जिसमें आप Instagram की Audience और अपनी Page Reach का इस्तेमाल कर सकते हैं। मान लीजिए आपने किसी विशेष Niche में Instagram Page बनाया है और आपके कंटेंट पर नियमित रूप से अच्छे Views आने लगे हैं। अब कुछ छोटे Businesses, Creators या Brands अपनी सेवाओं का प्रचार करवाना चाह सकते हैं।</p>
+        <p>ऐसी स्थिति में आप उनके लिए Sponsored Posts, Story Promotions या Shoutouts उपलब्ध करा सकते हैं। इसमें आपको अपना कोई Product बेचने की आवश्यकता नहीं होती। आप Promotional Service उपलब्ध कराते हैं और उसके बदले Payment प्राप्त कर सकते हैं।</p>
+      </div>
+
+      <!-- Section 4 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">4. Client Acquisition – बिना अपना Product बनाए कमाई</h2>
+        <p class="mb-3">क्या आपने कभी सोचा है कि Instagram से आने वाले Visitors आपके लिए नए Clients भी ला सकते हैं? इसे Client Acquisition कहा जाता है। इसमें आप Instagram के माध्यम से उन लोगों तक पहुंचते हैं जिन्हें किसी विशेष Service की आवश्यकता है।</p>
+        <p>उदाहरण के लिए, मान लीजिए आप Technology और Website Development से संबंधित कंटेंट बनाते हैं। आपकी Reels देखने के बाद कोई व्यक्ति आपकी Website पर उपलब्ध Contact Form के माध्यम से संपर्क करता है। अब आप उस व्यक्ति को Website Development, Graphic Design, Social Media Management या किसी दूसरी Service की पेशकश कर सकते हैं।</p>
+      </div>
+
+      <!-- EXTRA AD PLACEMENT 2 -->
+      <div class="my-8 flex justify-center w-full">
+          <div class="w-full h-24 bg-gray-100 border border-gray-300 flex items-center justify-center text-gray-400 text-sm">Extra Ad Space 2 (Paste your ad code here)</div>
+      </div>
+
+      <!-- Section 5 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">5. Free Landing Page इस पूरे System में क्यों जरूरी है?</h2>
+        <p class="mb-3">अब सवाल आता है कि Instagram से आने वाले Visitors को एक सही जगह पर कैसे पहुंचाया जाए? इसके लिए आप एक Landing Page बना सकते हैं। आपकी Landing Page पर ये चीजें हो सकती हैं:</p>
+        <ol class="list-decimal pl-6 space-y-2">
+          <li><strong>Introduction:</strong> आप कौन हैं और आपकी Website किस बारे में है?</li>
+          <li><strong>Useful Information:</strong> Visitors को आपकी Website पर क्या उपयोगी जानकारी मिलेगी?</li>
+          <li><strong>Monetization:</strong> आपकी Website पर उपलब्ध विज्ञापन या दूसरी वैध Business Opportunities।</li>
+          <li><strong>Contact Option:</strong> अगर कोई व्यक्ति आपकी Service लेना चाहता है, तो वह आपसे कैसे संपर्क कर सकता है?</li>
+        </ol>
+      </div>
+
+      <!-- Section 6, 7 & 8 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">6. पूरा Monetization System कैसे काम करता है?</h2>
+        <p class="mb-6">अब इन सभी चीजों को एक साथ समझते हैं। कोई व्यक्ति आपकी Reel देखता है, उसे आपका कंटेंट पसंद आता है और वह आपकी Profile पर जाता है। Bio में मौजूद लिंक के माध्यम से वह आपकी Website पर पहुंचता है। अब आपकी Website पर उपलब्ध Monetization Model के अनुसार कमाई का अवसर बन सकता है।</p>
+
+        <h2 class="text-2xl font-bold text-gray-900 mb-3 mt-8">7. क्या इस तरीके से बिना Investment शुरुआत कर सकते हैं?</h2>
+        <p>इस मॉडल की एक अच्छी बात यह है कि आप शुरुआत में बहुत कम बजट के साथ प्रयोग कर सकते हैं। Instagram Account मुफ्त में बनाया जा सकता है। Reels बनाने के लिए Smartphone और Free Editing Tools का इस्तेमाल किया जा सकता है। हालांकि, पूरी प्रक्रिया में समय, मेहनत और सही Strategy की जरूरत होगी। कोई भी तरीका निश्चित या Guaranteed Income नहीं देता।</p>
+      </div>
+
+      <!-- Section 8 (Highlighted Box) -->
+      <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 mt-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">8. अब आपके पास पूरा Business Model है!</h2>
+        <p class="mb-4">अब तक आपने इस पूरी प्रक्रिया के तीन महत्वपूर्ण हिस्से समझ लिए हैं: Traffic प्राप्त करना, उसे Website तक पहुंचाना और Monetization Models को समझना। लेकिन अभी एक महत्वपूर्ण चीज बाकी है – इन सभी चीजों को वास्तविकता में कैसे Setup किया जाए?</p>
+        <p class="mb-4">आपको कौन-सा Platform इस्तेमाल करना चाहिए? Landing Page कैसे बनाना है? Instagram Bio में Link कैसे जोड़ना है? इन्हीं सवालों का जवाब अगले पेज में मिलेगा।</p>
+        <p class="font-semibold text-center text-blue-700 mt-6">अगले पेज पर जाने के लिए नीचे दिए गए बटन पर क्लिक करें!</p>
+      </div>
+
+    </div>
+
+    <!-- 5. Final Continue Button (Shows after Timer) -->
+    <div id="continueBtnContainer" class="hidden text-center mt-12 border-t border-gray-200 pt-8">
+      <button id="continueBtn" class="pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-xl px-16 py-4 rounded-xl shadow-lg transition-all">
         Continue to Next Page ➔
       </button>
     </div>
+
   </main>
 
   <script>window.CURRENT_PAGE_STEP = 3;</script>
   <script>
+    // Date set karna
     document.getElementById('blogDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   </script>
   <script src="/js/redirect.js"></script>
