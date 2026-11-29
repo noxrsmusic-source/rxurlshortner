@@ -123,19 +123,19 @@
     document.getElementById('blogPara3').textContent = content.p3;
     document.getElementById('blogPara4').textContent = content.p4;
 
-    // 🔥 MAIN LOGIC: Sirf Page 1 par banner click ka wait karo
     if (pageStep === 1) {
         setupLockedPage();
     } else {
-        // Page 2, 3, 4 par direct timer start karo
-        document.getElementById('midBtnContainer').classList.add('hidden');
+        // 🔥 SAFETY FIX: Agar mid button nahi hai (jaise page 2 me), toh error mat do
+        const midBtnContainer = document.getElementById('midBtnContainer');
+        if (midBtnContainer) midBtnContainer.classList.add('hidden');
+        
         startTimer();
     }
     
     window.scrollTo(0, 0);
   }
 
-  // Page 1 ka special setup (Banner Click -> Unlock -> Timer)
   function setupLockedPage() {
     const adContainer = document.getElementById('adContainer');
     const midBtnContainer = document.getElementById('midBtnContainer');
@@ -145,7 +145,6 @@
     const timerMessage = document.getElementById('timerMessage');
     const continueBtnContainer = document.getElementById('continueBtnContainer');
 
-    // Initial Locked State
     midBtnContainer.classList.remove('hidden');
     midBtn.disabled = true;
     midBtn.innerHTML = '🔒 Click to Continue';
@@ -160,7 +159,6 @@
     adContainer.classList.add('cursor-pointer', 'ring-4', 'ring-blue-400');
     adContainer.style.cursor = 'pointer';
 
-    // Banner Click Event (Unlock)
     adContainer.onclick = function() {
         adContainer.onclick = null; 
         adContainer.classList.remove('cursor-pointer', 'ring-4', 'ring-blue-400');
@@ -173,15 +171,15 @@
         midMsg.className = "text-sm text-green-600 font-bold mb-2";
     };
 
-    // Mid Button Click Event (Trigger Timer)
     midBtn.onclick = function() {
         startTimer();
     };
   }
 
-  // Timer Function (Used by all pages)
   function startTimer() {
-    document.getElementById('midBtnContainer').classList.add('hidden'); // Hide mid button if visible
+    // 🔥 SAFETY FIX: Yahan bhi check laga diya
+    const midBtnContainer = document.getElementById('midBtnContainer');
+    if (midBtnContainer) midBtnContainer.classList.add('hidden'); 
     
     const timerLoader = document.getElementById('timerLoader');
     const timerMessage = document.getElementById('timerMessage');
