@@ -123,10 +123,19 @@
     document.getElementById('blogPara3').textContent = content.p3;
     document.getElementById('blogPara4').textContent = content.p4;
 
-    setupLockedPage();
+    // 🔥 MAIN LOGIC: Sirf Page 1 par banner click ka wait karo
+    if (pageStep === 1) {
+        setupLockedPage();
+    } else {
+        // Page 2, 3, 4 par direct timer start karo
+        document.getElementById('midBtnContainer').classList.add('hidden');
+        startTimer();
+    }
+    
     window.scrollTo(0, 0);
   }
 
+  // Page 1 ka special setup (Banner Click -> Unlock -> Timer)
   function setupLockedPage() {
     const adContainer = document.getElementById('adContainer');
     const midBtnContainer = document.getElementById('midBtnContainer');
@@ -135,77 +144,81 @@
     const timerLoader = document.getElementById('timerLoader');
     const timerMessage = document.getElementById('timerMessage');
     const continueBtnContainer = document.getElementById('continueBtnContainer');
-    const continueBtn = document.getElementById('continueBtn');
 
-    // 1. Initial State Setup (Locked) 
+    // Initial Locked State
     midBtnContainer.classList.remove('hidden');
     midBtn.disabled = true;
-    // 🔥 TEXT UPDATE: Yahan 'Locked' ki jagah 'Click to Continue' kar diya hai
     midBtn.innerHTML = '🔒 Click to Continue';
     midBtn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-400 text-white font-bold text-lg px-12 py-3 rounded-lg cursor-not-allowed transition-all";
     midMsg.textContent = "👇 Click on the Banner above to unlock 👇";
     midMsg.className = "text-sm text-blue-600 font-bold mb-2";
     
     timerLoader.classList.add('hidden');
-    timerLoader.classList.remove('flex');
     timerMessage.textContent = "";
     continueBtnContainer.classList.add('hidden');
 
-    // Banner ko clickable dikhao
     adContainer.classList.add('cursor-pointer', 'ring-4', 'ring-blue-400');
     adContainer.style.cursor = 'pointer';
 
-    // 2. Banner Click Event (Unlock Button)
+    // Banner Click Event (Unlock)
     adContainer.onclick = function() {
-        adContainer.onclick = null; // Ek baar click hone ke baad remove
+        adContainer.onclick = null; 
         adContainer.classList.remove('cursor-pointer', 'ring-4', 'ring-blue-400');
         adContainer.style.cursor = 'default';
 
-        // Button ko Unlock karo
         midBtn.disabled = false;
-        // 🔥 TEXT UPDATE: Unlock hone ke baad bhi 'Click to Continue' hi rahega
         midBtn.innerHTML = '🔓 Click to Continue';
         midBtn.className = "pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg px-12 py-3 rounded-lg shadow-md transition-all";
         midMsg.textContent = "Button Unlocked! Click it to start the timer.";
         midMsg.className = "text-sm text-green-600 font-bold mb-2";
     };
 
-    // 3. Mid Button Click Event (Start Timer)
+    // Mid Button Click Event (Trigger Timer)
     midBtn.onclick = function() {
-        midBtnContainer.classList.add('hidden');
-        timerLoader.classList.remove('hidden');
-        timerLoader.classList.add('flex');
-        timerMessage.textContent = "Please wait for the timer to finish.";
-        timerMessage.className = "text-sm text-gray-500 font-normal mt-1";
-
-        let timeLeft = 20;
-        const countdownEl = document.getElementById('countdown');
-        countdownEl.textContent = timeLeft;
-
-        const timer = setInterval(() => {
-            timeLeft--;
-            countdownEl.textContent = timeLeft;
-            
-            if (timeLeft <= 0) {
-                clearInterval(timer);
-                timerLoader.classList.add('hidden');
-                timerLoader.classList.remove('flex');
-                
-                // Timer khatam: Message change karo aur Bottom Button show karo
-                timerMessage.textContent = "Scroll down and click on continue button.";
-                timerMessage.className = "text-sm text-green-600 font-bold mt-1";
-                
-                continueBtnContainer.classList.remove('hidden');
-                if (currentStep === totalSteps) {
-                    continueBtn.innerHTML = 'Unlock Final Page ➔';
-                } else {
-                    continueBtn.innerHTML = 'Continue to Next Page ➔';
-                }
-            }
-        }, 1000);
+        startTimer();
     };
+  }
 
-    // 4. Bottom Button Click Event (Go to next page)
+  // Timer Function (Used by all pages)
+  function startTimer() {
+    document.getElementById('midBtnContainer').classList.add('hidden'); // Hide mid button if visible
+    
+    const timerLoader = document.getElementById('timerLoader');
+    const timerMessage = document.getElementById('timerMessage');
+    const continueBtnContainer = document.getElementById('continueBtnContainer');
+    const continueBtn = document.getElementById('continueBtn');
+
+    timerLoader.classList.remove('hidden');
+    timerLoader.classList.add('flex');
+    timerMessage.textContent = "Please wait for the timer to finish.";
+    timerMessage.className = "text-sm text-gray-500 font-normal mt-1";
+    continueBtnContainer.classList.add('hidden');
+
+    let timeLeft = 20;
+    const countdownEl = document.getElementById('countdown');
+    countdownEl.textContent = timeLeft;
+
+    const timer = setInterval(() => {
+      timeLeft--;
+      countdownEl.textContent = timeLeft;
+      
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        timerLoader.classList.add('hidden');
+        timerLoader.classList.remove('flex');
+        
+        timerMessage.textContent = "Scroll down and click on continue button.";
+        timerMessage.className = "text-sm text-green-600 font-bold mt-1";
+        
+        continueBtnContainer.classList.remove('hidden');
+        if (currentStep === totalSteps) {
+          continueBtn.innerHTML = 'Unlock Final Page ➔';
+        } else {
+          continueBtn.innerHTML = 'Continue to Next Page ➔';
+        }
+      }
+    }, 1000);
+
     continueBtn.onclick = advance;
   }
 
