@@ -15,6 +15,7 @@
 </head>
 <body class="text-gray-800 antialiased pb-20">
 
+  <!-- Simple Header -->
   <header class="border-b border-gray-200 bg-white sticky top-0 z-50">
     <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
       <div class="flex items-center gap-2 font-bold text-xl text-gray-900">
@@ -25,55 +26,139 @@
     </div>
   </header>
 
+  <!-- Loading State -->
   <div id="statusCard" class="max-w-3xl mx-auto mt-20 p-8 text-center">
     <svg class="spin inline-block mb-4" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
     <h2 class="text-lg font-medium text-gray-600">Loading article...</h2>
   </div>
 
+  <!-- Main Content -->
   <main id="stepView" class="hidden max-w-3xl mx-auto mt-10 px-4 mb-16">
-    <div class="mb-6">
-      <span class="text-blue-600 font-semibold text-xs uppercase tracking-wider">Digital Marketing</span>
-      <!-- PAGE 2 KA TITLE -->
-      <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mt-2 mb-4">बिना Followers, Instagram से Traffic कैसे लाएं?</h1>
-      <div class="flex items-center gap-3 text-sm text-gray-500">
-        <div>
-          <span class="font-medium text-gray-900 block">By Digital Marketing Expert</span>
-          <span class="text-xs" id="blogDate"></span>
+    
+    <!-- 1. Article Header -->
+    <div class="mb-6 text-center sm:text-left">
+      <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Digital Marketing</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight mt-3 mb-4">बिना Followers, Instagram से Traffic कैसे लाएं?</h1>
+      <div class="flex items-center justify-center sm:justify-start gap-3 text-sm text-gray-500">
+        <div class="flex items-center gap-2">
+          <img src="https://ui-avatars.com/api/?name=DM&background=0D8ABC&color=fff" class="w-8 h-8 rounded-full" alt="Author">
+          <div>
+            <span class="font-semibold text-gray-900 block">Digital Marketing Expert</span>
+            <span class="text-xs" id="blogDate"></span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Yahan Page 2 par Mid Button NAHI hai, isliye maine ise hata diya hai -->
-
-    <!-- PAGE 2 KE PARAGRAPHS -->
-    <div class="text-gray-700 text-base sm:text-lg leading-relaxed space-y-5 mb-10">
-      <p>जब आपके पास 0 followers होते हैं, तो लोग सोचते हैं कि अब कुछ नहीं हो सकता। लेकिन Instagram का Algorithm आपके followers को नहीं, बल्कि आपके Content को देखता है।</p>
-          <div class="mb-2 flex justify-center w-full">
-        <div id="adContainer" class="w-full max-w-[320px] aspect-square flex items-center justify-center bg-gray-50 border border-gray-200 overflow-hidden"></div>
+    <!-- 2. First Paragraph (Intro) -->
+    <div class="text-gray-700 text-base sm:text-lg leading-relaxed mb-8">
+      <p class="mb-4">पिछले पेज में आपने जाना कि Instagram से पैसे कमाने के लिए हजारों Followers होना हमेशा जरूरी नहीं होता। लेकिन अब आपके मन में एक सवाल जरूर आ रहा होगा – अगर मेरे Instagram अकाउंट पर एक भी Follower नहीं है, तो मेरी पोस्ट और Reels कौन देखेगा?</p>
+      <p>यह सवाल बिल्कुल सही है। आमतौर पर जब कोई नया Instagram अकाउंट बनाता है, तो उसे लगता है कि पहले Followers बढ़ाने होंगे, उसके बाद ही वह अपनी पोस्ट पर Views और Traffic प्राप्त कर सकता है। लेकिन Instagram पर Organic Reach प्राप्त करने का एक ऐसा तरीका है जिसमें आपका कंटेंट उन लोगों तक भी पहुंच सकता है जो आपको Follow नहीं करते।</p>
     </div>
-          <div class="text-center mb-8 h-12">
-        <div id="timerLoader" class="hidden flex items-center justify-center gap-2 text-gray-900 font-semibold text-lg">
-            <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-            Wait <span id="countdown">20</span>s
+
+    <!-- 3. AD + TIMER SECTION (Page 2 logic) -->
+    <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 sm:p-8 mb-10 text-center shadow-sm">
+        <div class="mb-4 flex justify-center w-full">
+            <div id="adContainer" class="w-full max-w-[320px] aspect-square flex items-center justify-center bg-white border border-gray-300 overflow-hidden shadow-inner"></div>
         </div>
-        <p id="timerMessage" class="text-sm text-gray-500 font-normal mt-1"></p>
-    </div>
-      <p>Explore Page और Reels आपका सबसे बड़ा दोस्त हैं। आपको बस कुछ Viral Topics चुनने हैं और उन पर छोटी-छोटी Reels बनानी हैं।</p>
-      <p>एक बार जब आपकी Reel Viral हो जाती है, तो आपके पास 10k followers की जरूरत नहीं होती। सिर्फ 1 Viral Reel से आपको हजारों की संख्या में Visitors मिल जाते हैं।</p>
-      <p>अब सवाल ये आता है कि इन Visitors से पैसे कैसे कमाएं, जब आपको कोई Product नहीं बेचना है? इसका जवाब जानने के लिए आगे बढ़ें।</p>
+
+        <div class="text-center mb-2 h-12">
+            <div id="timerLoader" class="hidden flex items-center justify-center gap-2 text-gray-900 font-bold text-lg">
+                <svg class="spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+                Wait <span id="countdown">20</span>s
+            </div>
+            <p id="timerMessage" class="text-sm text-gray-500 font-medium mt-1"></p>
+        </div>
     </div>
 
-    <div id="continueBtnContainer" class="hidden text-center mt-10 border-t border-gray-200 pt-8">
-      <button id="continueBtn" class="pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-lg px-12 py-3 rounded-lg shadow-md transition-all">
+    <!-- 4. Remaining Article Content -->
+    <div class="text-gray-700 text-base sm:text-lg leading-relaxed space-y-8">
+      
+      <!-- Section 1 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">1. Instagram Algorithm कैसे काम करता है?</h2>
+        <p class="mb-3">Instagram केवल आपके Followers तक ही आपका कंटेंट सीमित नहीं रखता। प्लेटफॉर्म के Recommendation Systems के जरिए योग्य कंटेंट उन लोगों को भी दिखाया जा सकता है जो आपके अकाउंट को Follow नहीं करते।</p>
+        <p>उदाहरण के लिए, मान लीजिए आपने एक नई Reel अपलोड की जिसमें किसी उपयोगी AI Tool या Interesting Website के बारे में बताया गया है। अगर आपका कंटेंट लोगों की रुचि से मेल खाता है, तो Instagram उसे अन्य संभावित दर्शकों तक भी पहुंचा सकता है।</p>
+      </div>
+
+      <!-- Section 2 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">2. Reels – नए अकाउंट के लिए Traffic का बड़ा अवसर</h2>
+        <p class="mb-3">Instagram पर Reels नए दर्शकों तक पहुंचने का एक महत्वपूर्ण माध्यम है। आपको शुरुआत में लंबे वीडियो बनाने की जरूरत नहीं है। छोटे, उपयोगी और दिलचस्प वीडियो से भी शुरुआत की जा सकती है। उदाहरण के लिए:</p>
+        <ul class="list-disc pl-6 space-y-2 mb-4">
+          <li>5 Useful Websites You Should Know</li>
+          <li>3 Amazing AI Tools for Students</li>
+          <li>Hidden Android Features</li>
+          <li>Interesting Facts About Technology</li>
+        </ul>
+        <p><strong>एक छोटी सी टिप:</strong> Reel के पहले 2-3 सेकंड में ऐसा Hook रखें जो दर्शकों का ध्यान आकर्षित करे।</p>
+      </div>
+
+      <!-- EXTRA AD PLACEMENT 1 -->
+      <div class="my-8 flex justify-center w-full">
+          <div class="w-full h-24 bg-gray-100 border border-gray-300 flex items-center justify-center text-gray-400 text-sm">Extra Ad Space 1 (Paste your ad code here)</div>
+      </div>
+
+      <!-- Section 3 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">3. Explore Page का फायदा कैसे उठाएं?</h2>
+        <p class="mb-3">Instagram Explore Page एक ऐसा स्थान है जहां यूजर्स को उनकी रुचियों के अनुसार अलग-अलग प्रकार की पोस्ट और Reels दिखाई जाती हैं। इसके लिए कुछ बातों का ध्यान रखें:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Relevant Topics:</strong> एक निश्चित Niche चुनें। जैसे Technology, Education या AI Tools।</li>
+          <li><strong>Proper Keywords:</strong> अपने Caption में उस विषय से जुड़े स्वाभाविक Keywords इस्तेमाल करें।</li>
+          <li><strong>Originality:</strong> दूसरे लोगों की Reels कॉपी करने के बजाय अपना Original Content बनाएं।</li>
+        </ul>
+      </div>
+
+      <!-- Section 4 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">4. बिना चेहरा दिखाए Reels कैसे बनाएं?</h2>
+        <p class="mb-3">अगर आप अपना चेहरा नहीं दिखाना चाहते, तो भी आपके पास कंटेंट बनाने के कई विकल्प हैं। इसे Faceless Content कहा जाता है:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Screen Recording:</strong> किसी वेबसाइट या मोबाइल ऐप का इस्तेमाल करके दिखाएं।</li>
+          <li><strong>Text Animation:</strong> वीडियो में आकर्षक Text और Animation जोड़ें।</li>
+          <li><strong>Voiceover:</strong> अपनी आवाज में जानकारी दें।</li>
+        </ul>
+      </div>
+
+      <!-- EXTRA AD PLACEMENT 2 -->
+      <div class="my-8 flex justify-center w-full">
+          <div class="w-full h-24 bg-gray-100 border border-gray-300 flex items-center justify-center text-gray-400 text-sm">Extra Ad Space 2 (Paste your ad code here)</div>
+      </div>
+
+      <!-- Section 5 & 6 -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">5. Reel से Website पर Traffic कैसे भेजें?</h2>
+        <p class="mb-4">मान लीजिए आपकी किसी Reel को 20,000 Views मिलते हैं। उनमें से कुछ लोग आपकी प्रोफाइल पर जा सकते हैं। अगर आपकी प्रोफाइल पर सही जानकारी और एक उपयोगी Bio Link मौजूद है, तो कुछ दर्शक आपकी वेबसाइट पर भी पहुंच सकते हैं। ध्यान रखें कि Views और Website Visitors एक ही चीज नहीं हैं।</p>
+
+        <h2 class="text-2xl font-bold text-gray-900 mb-3 mt-8">6. एक Viral Reel से कितना Traffic मिल सकता है?</h2>
+        <p>10,000 Views का मतलब यह नहीं है कि आपको 10,000 Website Visitors मिलेंगे। कुछ लोग वीडियो देखेंगे, कुछ Profile पर जाएंगे और उनमें से कुछ ही लोग आपकी वेबसाइट पर पहुंच सकते हैं। इसलिए केवल Viral होने के पीछे न भागें, बल्कि सही Audience तक पहुंचने पर ध्यान दें।</p>
+      </div>
+
+      <!-- Section 7 -->
+      <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 mt-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">7. अब सबसे महत्वपूर्ण सवाल – Traffic से पैसे कैसे कमाएं?</h2>
+        <p class="mb-4">अब आप समझ चुके हैं कि बिना हजारों Followers के भी Instagram से Organic Traffic प्राप्त करने के अवसर मौजूद हैं। लेकिन केवल Traffic प्राप्त करना ही हमारा अंतिम लक्ष्य नहीं है। असली सवाल यह है कि जब कोई व्यक्ति आपकी वेबसाइट पर आता है, तो उससे कमाई कैसे की जा सकती है?</p>
+        <p class="mb-4">इसके लिए आपको किसी Product को खुद बनाने या बेचने की आवश्यकता हमेशा नहीं होती। एक Website Owner अपनी वेबसाइट पर Advertising Network के विज्ञापन दिखाकर कमाई कर सकता है।</p>
+        <p class="font-semibold text-center text-blue-700 mt-6">अगले पेज पर जानने के लिए नीचे दिए गए बटन पर क्लिक करें!</p>
+      </div>
+
+    </div>
+
+    <!-- 5. Final Continue Button (Shows after Timer) -->
+    <div id="continueBtnContainer" class="hidden text-center mt-12 border-t border-gray-200 pt-8">
+      <button id="continueBtn" class="pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-xl px-16 py-4 rounded-xl shadow-lg transition-all">
         Continue to Next Page ➔
       </button>
     </div>
+
   </main>
 
   <script>window.CURRENT_PAGE_STEP = 2;</script>
   <script>
+    // Date set karna
     document.getElementById('blogDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   </script>
   <script src="/js/redirect.js"></script>
 </body>
-</html>
+</html> 
