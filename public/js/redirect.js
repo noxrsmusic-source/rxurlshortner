@@ -123,59 +123,70 @@
     document.getElementById('blogPara3').textContent = content.p3;
     document.getElementById('blogPara4').textContent = content.p4;
 
-    // 🔥 NAYA LOGIC: Page 1 par banner click ka wait karo, baaki pages par direct timer start karo
+    // 🔥 NAYA LOGIC: Page 1 par locked button, baaki pages par timer direct
     if (pageStep === 1) {
-        const timerLoader = document.getElementById('timerLoader');
-        const timerMessage = document.getElementById('timerMessage');
-        const adContainer = document.getElementById('adContainer');
-
-        // Timer hide karo, message change karo
-        timerLoader.classList.add('hidden');
-        timerMessage.textContent = "👇 Click on the banner above to start the timer 👇";
-        timerMessage.className = "text-sm text-blue-600 font-bold mt-1 animate-pulse cursor-pointer";
-        
-        // Banner ko clickable banne ka effect do
-        adContainer.classList.add('cursor-pointer', 'ring-4', 'ring-blue-400', 'hover:ring-blue-600', 'transition-all');
-
-        // Ad container par click event lagao
-        adContainer.addEventListener('click', function startOnClick() {
-            // Ek baar click hone ke baad dobara click na chale
-            adContainer.removeEventListener('click', startOnClick);
-            
-            // Visual effects hatao
-            adContainer.classList.remove('cursor-pointer', 'ring-4', 'ring-blue-400', 'hover:ring-blue-600');
-            adContainer.style.cursor = 'default';
-            
-            // Ab timer start karo
-            startTimer();
-        });
+        setupLockedPage();
     } else {
-        // Page 2, 3, 4 ke liye direct timer start
         startTimer();
     }
     
-    document.getElementById('continueBtn').onclick = advance;
     window.scrollTo(0, 0);
   }
 
+  // 🔒 Page 1 ka naya setup
+  function setupLockedPage() {
+    const timerLoader = document.getElementById('timerLoader');
+    const timerMessage = document.getElementById('timerMessage');
+    const adContainer = document.getElementById('adContainer');
+    const continueBtnContainer = document.getElementById('continueBtnContainer');
+    const continueBtn = document.getElementById('continueBtn');
+
+    // Timer hide karo, message set karo
+    timerLoader.classList.add('hidden');
+    timerMessage.textContent = "👇 Click on the Banner above to unlock the button 👇";
+    timerMessage.className = "text-sm text-blue-600 font-bold mt-1";
+
+    // Continue Button show karo par LOCKED rakho
+    continueBtnContainer.classList.remove('hidden');
+    continueBtn.disabled = true;
+    continueBtn.innerHTML = '🔒 Locked (Click Banner)';
+    continueBtn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-400 text-white font-bold text-lg px-12 py-3 rounded-lg cursor-not-allowed transition-all";
+
+    // Banner ko clickable banao (blue ring laga kar)
+    adContainer.classList.add('cursor-pointer', 'ring-4', 'ring-blue-400', 'hover:ring-blue-600', 'transition-all');
+
+    // Jab banner click ho
+    adContainer.addEventListener('click', function unlock() {
+        adContainer.removeEventListener('click', unlock); // Ek baar click ke baad band
+        adContainer.classList.remove('cursor-pointer', 'ring-4', 'ring-blue-400', 'hover:ring-blue-600');
+        
+        // Button Unlock karo
+        continueBtn.disabled = false;
+        continueBtn.innerHTML = '▶️ Start Timer';
+        continueBtn.className = "pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-lg px-12 py-3 rounded-lg shadow-md transition-all";
+        
+        timerMessage.textContent = "Button Unlocked! Click it to start the timer.";
+        timerMessage.className = "text-sm text-green-600 font-bold mt-1";
+
+        // Unlock hone ke baad button click par timer start ho
+        continueBtn.onclick = function() {
+            startTimer();
+        };
+    });
+  }
+
+  // ⏱️ Timer function (Same as before, but hides the button when timer runs)
   function startTimer() {
     const timerLoader = document.getElementById('timerLoader');
     const timerMessage = document.getElementById('timerMessage');
     const continueBtnContainer = document.getElementById('continueBtnContainer');
     const continueBtn = document.getElementById('continueBtn');
 
-    // Timer ko wapas visible karo aur reset karo
+    // Button box hide karo, timer visible karo
+    continueBtnContainer.classList.add('hidden');
     timerLoader.classList.remove('hidden');
     timerMessage.textContent = "Please wait for the timer to finish.";
     timerMessage.className = "text-sm text-gray-500 font-normal mt-1";
-    continueBtnContainer.classList.add('hidden');
-
-    continueBtn.disabled = false;
-    if (currentStep === totalSteps) {
-      continueBtn.innerHTML = 'Unlock Final Page ➔';
-    } else {
-      continueBtn.innerHTML = 'Continue to Next Page ➔';
-    }
 
     let timeLeft = 20;
     const countdownEl = document.getElementById('countdown');
@@ -188,9 +199,22 @@
       if (timeLeft <= 0) {
         clearInterval(timer);
         timerLoader.classList.add('hidden'); 
+        
+        // Timer khatam, Button wapas show karo (Active state mein)
+        continueBtnContainer.classList.remove('hidden');
+        continueBtn.disabled = false;
+        if (currentStep === totalSteps) {
+          continueBtn.innerHTML = 'Unlock Final Page ➔';
+        } else {
+          continueBtn.innerHTML = 'Continue to Next Page ➔';
+        }
+        continueBtn.className = "pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold text-lg px-12 py-3 rounded-lg shadow-md transition-all";
+
         timerMessage.textContent = "Scroll down and click on continue button.";
         timerMessage.className = "text-sm text-green-600 font-bold mt-1";
-        continueBtnContainer.classList.remove('hidden');
+
+        // Ab final click par aage badho
+        continueBtn.onclick = advance;
       }
     }, 1000);
   }
