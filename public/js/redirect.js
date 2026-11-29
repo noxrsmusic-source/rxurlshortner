@@ -45,7 +45,6 @@
   let currentStep = Number(sessionStorage.getItem('currentStep') || 1);
 
   if (!journeyId) {
-    // Naya journey start karo
     try {
       const res = await fetch('/api/journey/start', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -64,7 +63,6 @@
       sessionStorage.setItem('totalSteps', totalSteps);
       sessionStorage.setItem('currentStep', currentStep);
 
-      // Agar user galti se page 3 ya 4 par aaya hai pehle, toh use page 1 par bhejo
       if (pageStep !== 1) {
         window.location.replace(`/redirect1.html?c=${shortCode}`);
         return;
@@ -73,14 +71,12 @@
       return fail('Network error. Please try again.'); 
     }
   } else {
-    // Agar journey already chal rahi hai, toh check karo ki user sahi page par hai ya nahi
     if (pageStep !== currentStep) {
        window.location.replace(`/redirect${currentStep}.html?c=${shortCode}`);
        return;
     }
   }
 
-  // Page par content aur ad load karo
   await renderPage(currentStep);
   showPage();
 
@@ -127,7 +123,37 @@
     document.getElementById('blogPara3').textContent = content.p3;
     document.getElementById('blogPara4').textContent = content.p4;
 
-    startTimer();
+    // 🔥 NAYA LOGIC: Page 1 par banner click ka wait karo, baaki pages par direct timer start karo
+    if (pageStep === 1) {
+        const timerLoader = document.getElementById('timerLoader');
+        const timerMessage = document.getElementById('timerMessage');
+        const adContainer = document.getElementById('adContainer');
+
+        // Timer hide karo, message change karo
+        timerLoader.classList.add('hidden');
+        timerMessage.textContent = "👇 Click on the banner above to start the timer 👇";
+        timerMessage.className = "text-sm text-blue-600 font-bold mt-1 animate-pulse cursor-pointer";
+        
+        // Banner ko clickable banne ka effect do
+        adContainer.classList.add('cursor-pointer', 'ring-4', 'ring-blue-400', 'hover:ring-blue-600', 'transition-all');
+
+        // Ad container par click event lagao
+        adContainer.addEventListener('click', function startOnClick() {
+            // Ek baar click hone ke baad dobara click na chale
+            adContainer.removeEventListener('click', startOnClick);
+            
+            // Visual effects hatao
+            adContainer.classList.remove('cursor-pointer', 'ring-4', 'ring-blue-400', 'hover:ring-blue-600');
+            adContainer.style.cursor = 'default';
+            
+            // Ab timer start karo
+            startTimer();
+        });
+    } else {
+        // Page 2, 3, 4 ke liye direct timer start
+        startTimer();
+    }
+    
     document.getElementById('continueBtn').onclick = advance;
     window.scrollTo(0, 0);
   }
@@ -138,6 +164,7 @@
     const continueBtnContainer = document.getElementById('continueBtnContainer');
     const continueBtn = document.getElementById('continueBtn');
 
+    // Timer ko wapas visible karo aur reset karo
     timerLoader.classList.remove('hidden');
     timerMessage.textContent = "Please wait for the timer to finish.";
     timerMessage.className = "text-sm text-gray-500 font-normal mt-1";
@@ -181,7 +208,6 @@
       const data = await res.json();
       
       if (!res.ok) {
-         // Agar journey expire ho gayi ho toh
          if (res.status === 410 || res.status === 404) {
              sessionStorage.clear();
              window.location.replace(`/redirect1.html?c=${shortCode}`);
@@ -191,7 +217,7 @@
       }
 
       if (data.done) {
-        sessionStorage.clear(); // Kaam khatam, data clear karo
+        sessionStorage.clear(); 
         document.getElementById('stepView').classList.add('hidden');
         document.getElementById('statusCard').classList.remove('hidden');
         document.getElementById('statusCard').innerHTML = `
@@ -203,7 +229,6 @@
         }, 800);
 
       } else {
-        // Agle physical page par jao (redirect2.html, redirect3.html etc.)
         const nextPage = data.nextStep + 1;
         sessionStorage.setItem('token', data.token);
         sessionStorage.setItem('currentStep', nextPage);
