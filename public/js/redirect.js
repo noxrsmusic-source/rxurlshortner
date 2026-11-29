@@ -2,8 +2,8 @@
   const shortCode = new URLSearchParams(location.search).get('c');
   if (!shortCode) return fail('Missing short code.');
 
-  const state = { journeyId: null, token: null, totalSteps: 0, currentStep: 0 };
-
+  const pageStep = window.CURRENT_PAGE_STEP || 1;
+  
   const blogContents = {
     1: {
       title: "Instagram से पैसा कमाने का सबसे आसान तरीका (बिना 1 Follower के)",
@@ -39,23 +39,50 @@
     }
   };
 
-  try {
-    const res = await fetch('/api/journey/start', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ shortCode })
-    });
-    const data = await res.json();
-    if (!res.ok) return fail(data.error || 'Unable to start.');
+  let journeyId = sessionStorage.getItem('journeyId');
+  let token = sessionStorage.getItem('token');
+  let totalSteps = Number(sessionStorage.getItem('totalSteps') || 0);
+  let currentStep = Number(sessionStorage.getItem('currentStep') || 1);
 
-    Object.assign(state, { journeyId: data.journeyId, token: data.token,
-      totalSteps: data.totalSteps, currentStep: 1 });
+  if (!journeyId) {
+    // Naya journey start karo
+    try {
+      const res = await fetch('/api/journey/start', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ shortCode })
+      });
+      const data = await res.json();
+      if (!res.ok) return fail(data.error || 'Unable to start.');
 
-    await renderPage(1);
-    showPage();
-  } catch (err) { 
-    console.error(err);
-    fail('Network error. Please try again.'); 
+      journeyId = data.journeyId;
+      token = data.token;
+      totalSteps = data.totalSteps;
+      currentStep = 1;
+
+      sessionStorage.setItem('journeyId', journeyId);
+      sessionStorage.setItem('token', token);
+      sessionStorage.setItem('totalSteps', totalSteps);
+      sessionStorage.setItem('currentStep', currentStep);
+
+      // Agar user galti se page 3 ya 4 par aaya hai pehle, toh use page 1 par bhejo
+      if (pageStep !== 1) {
+        window.location.replace(`/redirect1.html?c=${shortCode}`);
+        return;
+      }
+    } catch (err) { 
+      return fail('Network error. Please try again.'); 
+    }
+  } else {
+    // Agar journey already chal rahi hai, toh check karo ki user sahi page par hai ya nahi
+    if (pageStep !== currentStep) {
+       window.location.replace(`/redirect${currentStep}.html?c=${shortCode}`);
+       return;
+    }
   }
+
+  // Page par content aur ad load karo
+  await renderPage(currentStep);
+  showPage();
 
   function setHTMLWithScripts(target, html) {
     target.innerHTML = html;
@@ -91,7 +118,7 @@
     document.getElementById('statusCard').classList.add('hidden');
     document.getElementById('stepView').classList.remove('hidden');
     
-    const content = blogContents[state.currentStep] || blogContents[1];
+    const content = blogContents[currentStep] || blogContents[1];
     document.getElementById('blogTitle').textContent = content.title;
     document.getElementById('blogAuthor').textContent = "By " + content.author;
     document.getElementById('blogDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -101,10 +128,7 @@
     document.getElementById('blogPara4').textContent = content.p4;
 
     startTimer();
-    
-    // Attach event listener to the button
     document.getElementById('continueBtn').onclick = advance;
-
     window.scrollTo(0, 0);
   }
 
@@ -114,15 +138,13 @@
     const continueBtnContainer = document.getElementById('continueBtnContainer');
     const continueBtn = document.getElementById('continueBtn');
 
-    // Reset UI states
     timerLoader.classList.remove('hidden');
     timerMessage.textContent = "Please wait for the timer to finish.";
     timerMessage.className = "text-sm text-gray-500 font-normal mt-1";
     continueBtnContainer.classList.add('hidden');
 
-    // 🔥 FIX: Button ko wapas enable karo aur text reset karo
     continueBtn.disabled = false;
-    if (state.currentStep === state.totalSteps) {
+    if (currentStep === totalSteps) {
       continueBtn.innerHTML = 'Unlock Final Page ➔';
     } else {
       continueBtn.innerHTML = 'Continue to Next Page ➔';
@@ -138,12 +160,9 @@
       
       if (timeLeft <= 0) {
         clearInterval(timer);
-        
         timerLoader.classList.add('hidden'); 
-        
         timerMessage.textContent = "Scroll down and click on continue button.";
         timerMessage.className = "text-sm text-green-600 font-bold mt-1";
-        
         continueBtnContainer.classList.remove('hidden');
       }
     }, 1000);
@@ -157,12 +176,22 @@
     try {
       const res = await fetch('/api/journey/continue', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ journeyId: state.journeyId, token: state.token })
+        body: JSON.stringify({ journeyId, token })
       });
       const data = await res.json();
-      if (!res.ok) return fail(data.error || 'Unable to continue.');
+      
+      if (!res.ok) {
+         // Agar journey expire ho gayi ho toh
+         if (res.status === 410 || res.status === 404) {
+             sessionStorage.clear();
+             window.location.replace(`/redirect1.html?c=${shortCode}`);
+             return;
+         }
+         return fail(data.error || 'Unable to continue.');
+      }
 
       if (data.done) {
+        sessionStorage.clear(); // Kaam khatam, data clear karo
         document.getElementById('stepView').classList.add('hidden');
         document.getElementById('statusCard').classList.remove('hidden');
         document.getElementById('statusCard').innerHTML = `
@@ -174,13 +203,11 @@
         }, 800);
 
       } else {
-        // data.nextStep backend se 1, 2, 3 aata hai. 
-        // Agla page load karne ke liye hum +1 karte hain.
-        state.currentStep = data.nextStep + 1; 
-        state.token = data.token;
-        
-        await renderPage(state.currentStep);
-        showPage();
+        // Agle physical page par jao (redirect2.html, redirect3.html etc.)
+        const nextPage = data.nextStep + 1;
+        sessionStorage.setItem('token', data.token);
+        sessionStorage.setItem('currentStep', nextPage);
+        window.location.replace(`/redirect${nextPage}.html?c=${shortCode}`);
       }
     } catch { fail('Network error.'); }
   }
