@@ -127,7 +127,6 @@
     window.scrollTo(0, 0);
   }
 
-  // 🔥 MAIN LOGIC: Banner Click -> Unlock Button -> Timer -> Bottom Button
   function setupLockedPage() {
     const adContainer = document.getElementById('adContainer');
     const midBtnContainer = document.getElementById('midBtnContainer');
@@ -138,10 +137,11 @@
     const continueBtnContainer = document.getElementById('continueBtnContainer');
     const continueBtn = document.getElementById('continueBtn');
 
-    // 1. Initial State Setup (Locked)
+    // 1. Initial State Setup (Locked) 
     midBtnContainer.classList.remove('hidden');
     midBtn.disabled = true;
-    midBtn.innerHTML = '🔒 Locked';
+    // 🔥 TEXT UPDATE: Yahan 'Locked' ki jagah 'Click to Continue' kar diya hai
+    midBtn.innerHTML = '🔒 Click to Continue';
     midBtn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-400 text-white font-bold text-lg px-12 py-3 rounded-lg cursor-not-allowed transition-all";
     midMsg.textContent = "👇 Click on the Banner above to unlock 👇";
     midMsg.className = "text-sm text-blue-600 font-bold mb-2";
@@ -163,9 +163,10 @@
 
         // Button ko Unlock karo
         midBtn.disabled = false;
-        midBtn.innerHTML = '▶️ Start Timer';
+        // 🔥 TEXT UPDATE: Unlock hone ke baad bhi 'Click to Continue' hi rahega
+        midBtn.innerHTML = '🔓 Click to Continue';
         midBtn.className = "pulse-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg px-12 py-3 rounded-lg shadow-md transition-all";
-        midMsg.textContent = "Button Unlocked! Click to start timer.";
+        midMsg.textContent = "Button Unlocked! Click it to start the timer.";
         midMsg.className = "text-sm text-green-600 font-bold mb-2";
     };
 
