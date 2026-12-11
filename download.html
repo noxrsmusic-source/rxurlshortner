@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Download File</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- =========================================================
+       CONFIGURATION: Edit your Monetag & File details here
+  ========================================================== -->
+  <script>
+    const PAGE_CONFIG = {
+      // 1. Monetag Popunder Tag Settings
+      monetagScriptSrc: "https://aarems.org/1/02918cccf379ace35b6016ee19696e59", // Paste the src="..." URL from your Monetag tag
+      monetagZoneId: "YOUR_ZONE_ID",                   // Paste data-zone="..." ID (or leave "" if none)
+      limitPerSession: true,                           // true = inject Monetag script once per browser session
+
+      // 2. File Details
+      fileName: "App_Installer_v2.4.apk",
+      fileSize: "48.5 MB",
+      fileType: "Android Package (APK)",
+      updatedText: "Updated Today",
+      countdownSeconds: 5,
+      downloadUrl: "https://example.com/your-file.apk" // Your actual direct download link
+    };
+
+    // Inject Monetag Popunder on page load (once per session) so it is ready before the user taps
+    (function initMonetagSessionCap() {
+      const isConfigured =
+        PAGE_CONFIG.monetagScriptSrc &&
+        PAGE_CONFIG.monetagScriptSrc !== "YOUR_MONETAG_SCRIPT_SRC_URL";
+
+      if (!isConfigured) return;
+
+      const alreadyShown = sessionStorage.getItem("monetag_pop_session");
+      if (!PAGE_CONFIG.limitPerSession || !alreadyShown) {
+        const script = document.createElement("script");
+        script.src = PAGE_CONFIG.monetagScriptSrc;
+        script.async = true;
+        script.setAttribute("data-cfasync", "false");
+
+        if (PAGE_CONFIG.monetagZoneId && PAGE_CONFIG.monetagZoneId !== "YOUR_ZONE_ID") {
+          script.setAttribute("data-zone", PAGE_CONFIG.monetagZoneId);
+        }
+
+        document.head.appendChild(script);
+        sessionStorage.setItem("monetag_pop_session", "true");
+      }
+    })();
+  </script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, #18181b 0%, #121215 100%);
+      border: 1px solid #27272a;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    }
+    .btn-ready-glow {
+      animation: pulseGlow 2s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4">
+
+  <!-- Top Bar -->
+  <header class="w-full max-w-md mx-auto pt-2 pb-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+        </svg>
+      </div>
+      <span class="font-semibold text-sm tracking-wide text-zinc-200">FastDL Server</span>
+    </div>
+    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      Verified Safe
+    </span>
+  </header>
+
+  <!-- Main Download Card -->
+  <main class="w-full max-w-md mx-auto my-auto">
+    <div class="glass-card rounded-2xl p-6 shadow-2xl">
+      
+      <!-- File Info Header -->
+      <div class="flex items-start gap-4 pb-5 border-b border-zinc-800/80">
+        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/10 border border-blue-500/30 flex items-center justify-center shrink-0 text-blue-400">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <h1 id="ui-file-name" class="text-base font-semibold text-white truncate">Loading file...</h1>
+          <p id="ui-file-type" class="text-xs text-zinc-400 mt-0.5">--</p>
+          <div class="flex items-center gap-3 mt-2 text-xs text-zinc-400">
+            <span id="ui-file-size" class="bg-zinc-800/90 text-zinc-300 px-2 py-0.5 rounded font-medium">--</span>
+            <span id="ui-updated-text">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="flex items-center justify-between text-xs text-zinc-400 mt-5 mb-4 px-1">
+        <span id="step-1-label" class="text-blue-400 font-medium">1. Unlock Link</span>
+        <span class="h-px flex-1 bg-zinc-800 mx-3"></span>
+        <span id="step-2-label" class="text-zinc-500">2. Download File</span>
+      </div>
+
+      <!-- Action Area -->
+      <div id="action-container" class="space-y-3">
+        <!-- STEP 1: Initial Button (Triggers Monetag Popunder + Starts Timer) -->
+        <button
+          id="unlock-btn"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] transition-all font-semibold text-sm text-white flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Generate Download Link</span>
+        </button>
+
+        <!-- TIMER STATE: Hidden until Step 1 is clicked -->
+        <div id="timer-box" class="hidden rounded-xl bg-zinc-900 border border-zinc-800 p-4 text-center">
+          <div class="flex items-center justify-center gap-2 text-sm font-medium text-zinc-200">
+            <svg class="w-4 h-4 animate-spin text-blue-400" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span>Preparing your link in <strong id="countdown-num" class="text-blue-400">5</strong>s...</span>
+          </div>
+          <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-3">
+            <div id="progress-bar" class="h-full bg-blue-500 transition-all duration-1000 ease-linear" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Final Direct Download Button -->
+        <a
+          id="final-download-btn"
+          href="#"
+          class="hidden w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] transition-all font-semibold text-sm text-white flex items-center justify-center gap-2 btn-ready-glow"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span>Download Now</span>
+        </a>
+      </div>
+
+      <!-- Helpful Mobile Note -->
+      <p class="text-[11px] text-zinc-500 text-center mt-4 leading-relaxed">
+        Direct high-speed mirror • If a sponsor tab opens, simply switch back to this page to grab your file.
+      </p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-md mx-auto pt-6 pb-2 text-center text-[11px] text-zinc-600">
+    &copy; <span id="year"></span> FastDL. All files are scanned before listing.
+  </footer>
+
+  <script>
+    // Populate UI from PAGE_CONFIG
+    document.getElementById("ui-file-name").textContent = PAGE_CONFIG.fileName;
+    document.getElementById("ui-file-type").textContent = PAGE_CONFIG.fileType;
+    document.getElementById("ui-file-size").textContent = PAGE_CONFIG.fileSize;
+    document.getElementById("ui-updated-text").textContent = PAGE_CONFIG.updatedText;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const unlockBtn = document.getElementById("unlock-btn");
+    const timerBox = document.getElementById("timer-box");
+    const countdownNum = document.getElementById("countdown-num");
+    const progressBar = document.getElementById("progress-bar");
+    const finalDownloadBtn = document.getElementById("final-download-btn");
+    const step1Label = document.getElementById("step-1-label");
+    const step2Label = document.getElementById("step-2-label");
+
+    finalDownloadBtn.href = PAGE_CONFIG.downloadUrl;
+
+    unlockBtn.addEventListener("click", () => {
+      // Hide Step 1 button and show countdown
+      unlockBtn.classList.add("hidden");
+      timerBox.classList.remove("hidden");
+
+      let remaining = PAGE_CONFIG.countdownSeconds;
+      const total = PAGE_CONFIG.countdownSeconds;
+      countdownNum.textContent = remaining;
+
+      // Trigger smooth progress bar fill
+      requestAnimationFrame(() => {
+        progressBar.style.width = `${((total - remaining + 1) / total) * 100}%`;
+      });
+
+      const interval = setInterval(() => {
+        remaining -= 1;
+
+        if (remaining > 0) {
+          countdownNum.textContent = remaining;
+          progressBar.style.width = `${((total - remaining + 1) / total) * 100}%`;
+        } else {
+          clearInterval(interval);
+          timerBox.classList.add("hidden");
+          finalDownloadBtn.classList.remove("hidden");
+
+          // Update step indicator
+          step1Label.classList.replace("text-blue-400", "text-emerald-400");
+          step2Label.classList.replace("text-zinc-500", "text-emerald-400");
+          step2Label.classList.add("font-medium");
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
