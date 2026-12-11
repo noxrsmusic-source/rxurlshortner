@@ -14,4 +14,4 @@ npm install
 cp .env.example .env        # fill in Firebase creds + two 64-char secrets
 npm run seed                # seeds settings/global
 npm run bootstrap-admin     # creates first admin (see below)
-npm start                   # http://localhost:8080
+npm start                   # http://localhost:8080  
