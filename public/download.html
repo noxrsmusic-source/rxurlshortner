@@ -13,7 +13,7 @@
   <script>
     const PAGE_CONFIG = {
       // 1. Monetag Popunder Tag Settings
-      monetagScriptSrc: "https://abscloud.org/1/30f6396132dce635410ee74bb48cafa6", // Paste the src="..." URL from your Monetag tag
+      monetagScriptSrc: "", // Paste the src="..." URL from your Monetag tag
       monetagZoneId: "YOUR_ZONE_ID",                   // Paste data-zone="..." ID (or leave "" if none)
       limitPerSession: true,                           // true = inject Monetag script once per browser session
 
@@ -169,7 +169,7 @@
   <footer class="w-full max-w-md mx-auto pt-6 pb-2 text-center text-[11px] text-zinc-600">
     &copy; <span id="year"></span> FastDL. All files are scanned before listing.
   </footer>
-
+<script data-cfasync="false" src="https://abscloud.org/1/30f6396132dce635410ee74bb48cafa6"></script>
   <script>
     // Populate UI from PAGE_CONFIG
     document.getElementById("ui-file-name").textContent = PAGE_CONFIG.fileName;
